@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Privacy Policy — Spendly{% endblock %}
+
+{% block content %}
+
+<section class="legal-section">
+
+    <div class="legal-header">
+        <h1 class="legal-title">Privacy Policy</h1>
+        <p class="legal-meta">Last updated: April 2026</p>
+    </div>
+
+    <div class="legal-card">
+
+        <h2>1. Data We Collect</h2>
+        <p>When you use Spendly, we collect the following information:</p>
+        <ul>
+            <li><strong>Account information</strong> — your name, email address, and hashed password provided at registration</li>
+            <li><strong>Expense data</strong> — amounts, categories, dates, and descriptions you enter manually</li>
+            <li><strong>Usage data</strong> — basic session information required to keep you logged in</li>
+        </ul>
+        <p>We do not collect payment information, location data, or any data beyond what you explicitly provide.</p>
+
+        <h2>2. How We Use Your Data</h2>
+        <p>The data we collect is used solely to provide the Spendly service:</p>
+        <ul>
+            <li>To authenticate you and maintain your session</li>
+            <li>To store and display your expense records</li>
+            <li>To generate spending summaries and category breakdowns within your account</li>
+        </ul>
+        <p>We do not use your data for advertising, profiling, or any purpose beyond operating the app.</p>
+
+        <h2>3. Data Storage</h2>
+        <p>Your data is stored in a local SQLite database on the server running this application. Passwords are never stored in plain text — they are hashed using industry-standard techniques before being saved.</p>
+        <p>We recommend not storing sensitive financial information beyond what is necessary for personal budgeting. You can delete your account and all associated data at any time.</p>
+
+        <h2>4. Third-Party Services</h2>
+        <p>Spendly uses a small number of external services to deliver the interface:</p>
+        <ul>
+            <li><strong>Google Fonts</strong> — fonts (DM Serif Display, DM Sans) are loaded from Google's servers. Google may collect basic request metadata. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a> for details.</li>
+        </ul>
+        <p>No other third-party analytics, tracking, or advertising services are used.</p>
+
+        <h2>5. Contact Us</h2>
+        <p>If you have any questions or concerns about this Privacy Policy or how your data is handled, please reach out through the app's support channels. We are committed to addressing your concerns promptly.</p>
+
+    </div>
+
+</section>
+
+{% endblock %}
