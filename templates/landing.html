@@ -27,7 +27,7 @@
 
     <div class="lp-hero-actions">
         <a href="{{ url_for('register') }}" class="btn-primary">Create free account</a>
-        <a href="#" class="btn-primary">See how it works</a>
+        <button id="btn-how-it-works" class="btn-primary">See how it works</button>
     </div>
 
     <div class="lp-dashboard">
@@ -99,4 +99,64 @@
     </div>
 </section>
 
+<!-- Video modal -->
+<div id="video-modal" class="lp-modal" aria-hidden="true">
+    <div class="lp-modal-backdrop"></div>
+    <div class="lp-modal-box" role="dialog" aria-modal="true" aria-label="How it works">
+        <button id="btn-modal-close" class="lp-modal-close" aria-label="Close">&times;</button>
+        <div class="lp-modal-video">
+            <iframe
+                id="video-iframe"
+                src=""
+                data-src="https://www.youtube.com/embed/dQw4w9WgXcQ?enablejsapi=1"
+                title="How Spendly works"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+    const modal    = document.getElementById('video-modal');
+    const iframe   = document.getElementById('video-iframe');
+    const backdrop = modal.querySelector('.lp-modal-backdrop');
+    const btnOpen  = document.getElementById('btn-how-it-works');
+    const btnClose = document.getElementById('btn-modal-close');
+
+    function openModal() {
+        if (!iframe.src || iframe.src === window.location.href) {
+            iframe.src = iframe.dataset.src;
+        }
+        modal.classList.add('lp-modal--open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+        modal.classList.remove('lp-modal--open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        // Stop video by resetting src
+        const src = iframe.src;
+        iframe.src = '';
+        iframe.src = src;
+    }
+
+    btnOpen.addEventListener('click', openModal);
+    btnClose.addEventListener('click', closeModal);
+    backdrop.addEventListener('click', closeModal);
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('lp-modal--open')) {
+            closeModal();
+        }
+    });
+}());
+</script>
 {% endblock %}

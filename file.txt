@@ -1,241 +1,67 @@
- ▐▛███▜▌   Claude Code v2.1.92
-▝▜█████▛▘  Sonnet 4.6 · Claude Pro
-  ▘▘ ▝▝    E:\AI-Personeel Training\Expense Tracker\expense-tracker\expense…
+Add two links to the footer in @templates/base.html:
 
-❯ /init                                                                         
+- "Terms and Conditions"
+- "Privacy Policy"
 
-  Searched for 1 pattern, read 8 files, listed 1 directory (ctrl+o to expand)
+Both should be plain text links, no special styling needed for now.
+Point both to "#" as placeholder hrefs since the pages don't exist yet.
 
-● Now I have enough context to write the CLAUDE.md file.
+Do not modify anything else on the page.
 
-● Write(CLAUDE.md)
-  ⎿  Wrote 57 lines to CLAUDE.md
-      1 # CLAUDE.md
-      2 
-      3 This file provides guidance to Claude Code (claude.ai/code) when 
-        working with code in this repository.
-      4 
-      5 ## Project Overview
-      6 
-      7 **Spendly** is a Flask-based personal expense tracker. This is a 
-        structured training project — the codebase is partially scaffolde
-        d, with students implementing features step by step.
-      8 
-      9 ## Running the App
-     … +47 lines (ctrl+o to expand)
+git commit -m "landing: add terms and privacy links to footer”
 
-● Created CLAUDE.md covering:
+Create a "Terms and Conditions" page for Spendly.
 
-  - How to run the app and tests
-  - The three-layer architecture (routes → db functions → templates)
-  - The database/db.py contract that students must implement
-  - A table mapping placeholder routes to their corresponding build steps
-  - Key conventions (SQLite raw SQL, Werkzeug password hashing, Flask sessions,
-  Rupee currency)
+1. Add a new route in [@app.py](http://app.py/):
+GET /terms → renders templates/terms.html
+2. Create templates/terms.html with generic terms and conditions
+content appropriate for a personal expense tracking app.
+Include sections like: Acceptance of Terms, Use of Service,
+User Data, Limitations of Liability, and Changes to Terms.
+Extend base.html if it exists, otherwise match the style of
+landing.html.
+3. In @templates/landing.html, update the "Terms and Conditions"
+footer link href from "#" to "/terms".
 
-✻ Cooked for 44s
+git commit -m "landing: add terms and conditions page and route”
 
-❯ pip install -r requirements.txt                                               
+Do the same as you did for the Terms and Conditions page,
+but for Privacy Policy.
 
-● Bash(cd "E:\AI-Personeel Training\Expense
-      Tracker\expense-tracker\expense-tracker" && pip install -r
-      requirements.txt)
-  ⎿  Collecting flask==3.1.3 (from -r requirements.txt (line 1))
-       Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
-     Collecting werkzeug==3.1.6 (from -r requirements.txt (line 2))
-     … +38 lines (ctrl+o to expand)
+1. Add a new route in [@app.py](http://app.py/):
+GET /privacy → renders templates/privacy.html
+2. Create templates/privacy.html with generic privacy policy
+content appropriate for a personal expense tracking app.
+Include sections like: Data We Collect, How We Use Your Data,
+Data Storage, Third Party Services, and Contact Us.
+Match the style of terms.html.
+3. In @templates/landing.html, update the "Privacy Policy"
+footer link href from "#" to "/privacy".
+4. Make sure the appearance looks like the website's theme
 
-● All packages installed successfully:
+git commit -m "landing: add privacy policy page and route”
 
-  - flask==3.1.3
-  - werkzeug==3.1.6
-  - pytest==8.3.5
-  - pytest-flask==1.3.0
+I've attached a screenshot of the updated Spendly hero section design.
 
-✻ Worked for 48s
+Modify only the hero section in @templates/landing.html and @static/css/landing.css
+to match this image exactly. Do not touch any other part of the page.
 
-❯ python app.py                                                                 
+git commit -m "landing: redesign hero section to match mockup"
 
-● Bash(cd "E:\AI-Personeel Training\Expense
-      Tracker\expense-tracker\expense-tracker" && python app.py)
-  ⎿  Running in the background (↓ to manage)
+Add a modal to @templates/landing.html that opens when the user clicks
+"See how it works".
 
-● Bash(sleep 2 && cat
-      "C:\Users\SHRIYA~1.RUN\AppData\Local\Temp\claude\E--AI-Personeel-Training-
-      Expense-Tracker-expense-tracker-expense-tracker\c57d13fd-6539-41bc-aa83…)
-  ⎿   * Serving Flask app 'app'
-      * Debug mode: on
-     WARNING: This is a development server. Do not use it in a production d
-     … +6 lines (ctrl+o to expand)
+Requirements:
 
-● Flask is running. App is available at http://127.0.0.1:5001 with debug mode
-  and auto-reloader active.
+- Clicking "See how it works" opens a modal overlay
+- Modal contains an embedded YouTube video (use any placeholder YouTube URL
+for now, I will replace it later)
+- Video should be playable inside the modal
+- Clicking the close button OR clicking outside the modal closes it
+- When the modal closes, the video must stop playing (not continue in background)
+- No page libraries or dependencies — vanilla JS only, since we are not
+using any JS framework in this project
 
-! git init                                                                      
-  ⎿  Initialized empty Git repository in E:/AI-Personeel Training/Expense T
-     racker/expense-tracker/expense-tracker/.git/
+Do not modify any other part of the page.
 
-! git add .                                                                     
-  ⎿  warning: in the working copy of '.claude/settings.local.json', LF will
-      be replaced by CRLF the next time Git touches it
-     warning: in the working copy of '.gitignore', LF will be replaced by C
-     … +16 lines (ctrl+o to expand)
-
-❯ git commit -m 'initial commit''                                               
-
-● (No response needed — these were local commands run by you, not a request for
-  me to act on.)
-
-!  git commit -m 'initial commit''                                              
-  ⎿  /usr/bin/bash: eval: line 1: unexpected EOF while looking for matching
-      `''
-
-!  git commit -m 'initial commit'                                               
-  ⎿  [master (root-commit) 4c224c4] initial commit
-      Committer: [Shriya0105] <Shriya.Rungta@vertisystem.local>
-     Your name and email address were configured automatically based
-     … +20 lines (ctrl+o to expand)
-
-! git remote add origin https://github.com/ShRungta/Spendly.git                 
-  ⎿  (Bash completed with no output)
-
-❯ git push origin main                                                          
-
-● (No response needed — these were local commands run by you, not a request for
-  me to act on.)
-
-!  git push origin main                                                         
-  ⎿  error: src refspec main does not match any
-     error: failed to push some refs to 'https://github.com/ShRungta/Spendl
-     y.git'
-
-!  git commit -m "first commit"                                                 
-  git branch -M main                                                            
-  ⎿  On branch master
-     nothing to commit, working tree clean
-
-!  git branch -M main                                                             ⎿  (Bash completed with no output)
-
-!  git remote add origin https://github.com/ShRungta/Spendly.git                
-  ⎿  error: remote origin already exists.
-
-!  git push -u origin main                                                      
-  ⎿  branch 'main' set up to track 'origin/main'.
-     To https://github.com/ShRungta/Spendly.git
-      * [new branch]      main -> main
-
-❯ what dooes this project do ?                                                  
-
-● Spendly is a personal expense tracker web app built with Flask (Python).
-
-  It lets users:
-  - Register / log in to a personal account
-  - Log expenses with a category, amount, date, and description
-  - View spending patterns — category breakdowns and monthly summaries
-  - Filter by date range — last week, last month, or custom periods
-  - Edit and delete existing expenses
-
-  It uses SQLite for storage (no ORM — raw SQL), Werkzeug for password hashing,
-  and Flask sessions for auth.
-
-  The codebase is a training project — the scaffold and UI are pre-built, and
-  students implement the backend features step by step (database setup → auth →
-  expense CRUD).
-
-❯ what tec stack does this priject use                                          
-
-● Tech Stack
-
-  ┌────────────┬────────────────────────────────────────────┐
-  │   Layer    │                 Technology                 │
-  ├────────────┼────────────────────────────────────────────┤
-  │ Backend    │ Python + Flask 3.1                         │
-  ├────────────┼────────────────────────────────────────────┤
-  │ Database   │ SQLite (via Python's built-in sqlite3)     │
-  ├────────────┼────────────────────────────────────────────┤
-  │ Templating │ Jinja2 (Flask's built-in)                  │
-  ├────────────┼────────────────────────────────────────────┤
-  │ Auth       │ Flask session + Werkzeug password hashing  │
-  ├────────────┼────────────────────────────────────────────┤
-  │ Frontend   │ Vanilla HTML/CSS/JavaScript (no framework) │
-  ├────────────┼────────────────────────────────────────────┤
-  │ Fonts      │ Google Fonts (DM Serif Display, DM Sans)   │
-  ├────────────┼────────────────────────────────────────────┤
-  │ Testing    │ pytest + pytest-flask                      │
-  └────────────┴────────────────────────────────────────────┘
-
-  No ORM, no frontend framework, no external database — intentionally minimal
-  for a teaching context.
-
-❯  ecplain the project sturcture to me                                          
-
-● expense-tracker/
-  │
-  ├── app.py                  # Flask app — all routes defined here
-  │
-  ├── database/
-  │   ├── __init__.py         # empty package marker
-  │   └── db.py               # students implement: get_db(), init_db(),
-  seed_db()
-  │
-  ├── templates/
-  │   ├── base.html           # shared layout — navbar, footer, CSS/JS links
-  │   ├── landing.html        # homepage (extends base.html)
-  │   ├── login.html          # sign-in form (extends base.html)
-  │   └── register.html       # sign-up form (extends base.html)
-  │
-  ├── static/
-  │   ├── css/style.css       # all custom styles (no CSS framework)
-  │   └── js/main.js          # JS added here as features are built
-  │
-  ├── requirements.txt        # flask, werkzeug, pytest, pytest-flask
-  ├── CLAUDE.md               # guidance for Claude Code
-  └── .gitignore
-
-  How it fits together:
-
-  - app.py is the single entry point — it creates the Flask app and registers
-  all routes
-  - Every template extends base.html, which provides the shared navbar and
-  footer
-  - The database/ package is intentionally left empty for students to implement
-  - Routes in app.py currently return placeholder strings for unimplemented
-  steps; students replace those with real logic + render_template() calls
-
-❯ /rename spendly expense tracker 
-  ⎿  Session renamed to: spendly expense tracker
-
-❯ /exit                                                                         
-  ⎿  Goodbye!
-
-❯ what is this project all about                                                
-
-● Spendly is a personal expense tracker web app — a training project where
-  students build a full-stack feature step by step.
-
-  The goal: Let users register, log in, and track their daily expenses (amount,
-  category, date, description), then see spending summaries and patterns.
-
-  The learning path:
-
-  ┌──────┬────────────────────────────────────────────────┐
-  │ Step │              What students build               │
-  ├──────┼────────────────────────────────────────────────┤
-  │ 1    │ Database setup — SQLite tables, seed data      │
-  ├──────┼────────────────────────────────────────────────┤
-  │ 2    │ Registration — form handling, password hashing │
-  ├──────┼────────────────────────────────────────────────┤
-  │ 3    │ Login / Logout — session management            │
-  ├──────┼────────────────────────────────────────────────┤
-  │ 4    │ Profile page                                   │
-  ├──────┼────────────────────────────────────────────────┤
-  │ 7    │ Add an expense                                 │
-  ├──────┼────────────────────────────────────────────────┤
-  │ 8    │ Edit an expense                                │
-  ├──────┼────────────────────────────────────────────────┤
-  │ 9    │ Delete an expense                              │
-  └──────┴────────────────────────────────────────────────┘
-
-  The scaffold (UI, base templates, route stubs) is already provided — students
-  focus on implementing the backend logic in each step rather than starting from
-   scratch.
+git commit -m "landing: add youtube modal on see how it works click"
